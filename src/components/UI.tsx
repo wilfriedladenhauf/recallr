@@ -7,7 +7,9 @@ export const TimeBlockItem: React.FC<{
   isApproved?: boolean;
 }> = ({ title, duration, category, isApproved }) => {
   return (
-    <div className={`
+    <div 
+      data-testid={`calendar-block-${title.toLowerCase().replace(/\s+/g, '-')}`}
+      className={`
       group relative p-6 mb-4 
       bg-panel border-l-2 transition-all duration-300
       ${isApproved ? 'border-cobalt' : 'border-slate/30'}
@@ -27,7 +29,9 @@ export const TimeBlockItem: React.FC<{
       </h3>
 
       <div className="mt-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <button className="px-3 py-1 bg-cobalt text-[10px] font-bold uppercase tracking-widest text-white hover:bg-blue-600">
+        <button 
+          data-testid="btn-approve"
+          className="px-3 py-1 bg-cobalt text-[10px] font-bold uppercase tracking-widest text-white hover:bg-blue-600">
           Approve
         </button>
         <button className="px-3 py-1 border border-slate/30 text-[10px] font-bold uppercase tracking-widest text-slate hover:border-ghost hover:text-ghost">
